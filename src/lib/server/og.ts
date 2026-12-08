@@ -59,5 +59,7 @@ export const renderOg = async ({ title, subtitle, footer }: OgCard) => {
 
 	const svg = await satori(card, { width: 1200, height: 630, fonts: await fonts() });
 
-	return new Resvg(svg).render().asPng();
+	// Satori already drew the text as paths, so resvg needs no fonts. Left on, it parses every font installed on the
+	// machine for each image, which took over 90% of a render.
+	return new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
 };
