@@ -1,0 +1,398 @@
+{
+	"v27": {
+		"codename": "",
+		"lts": {},
+		"phases": {
+			"dates": {
+				"alpha": "2026-10-28",
+				"start": "2027-04-22",
+				"lts": "2027-10-20",
+				"end": "2030-04-30"
+			},
+			"current": "alpha"
+		}
+	},
+	"v26": {
+		"codename": "Lithium",
+		"lts": {
+			"newest": "v26.14.0",
+			"oldest": "v26.13.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2026-05-05",
+				"lts": "2026-10-28",
+				"maintenance": "2027-10-20",
+				"end": "2029-04-30"
+			},
+			"current": "lts"
+		}
+	},
+	"v25": {
+		"phases": {
+			"dates": {
+				"start": "2025-10-15",
+				"maintenance": "2026-04-01",
+				"end": "2026-06-01"
+			},
+			"current": "end"
+		}
+	},
+	"v24": {
+		"codename": "Krypton",
+		"lts": {
+			"newest": "v24.23.0",
+			"oldest": "v24.11.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2025-05-06",
+				"lts": "2025-10-28",
+				"maintenance": "2026-10-20",
+				"end": "2028-04-30"
+			},
+			"current": "maintenance"
+		}
+	},
+	"v23": {
+		"phases": {
+			"dates": {
+				"start": "2024-10-16",
+				"maintenance": "2025-04-01",
+				"end": "2025-06-01"
+			},
+			"current": "end"
+		}
+	},
+	"v22": {
+		"codename": "Jod",
+		"lts": {
+			"newest": "v22.23.5",
+			"oldest": "v22.11.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2024-04-24",
+				"lts": "2024-10-29",
+				"maintenance": "2025-10-21",
+				"end": "2027-04-30"
+			},
+			"current": "maintenance"
+		}
+	},
+	"v21": {
+		"phases": {
+			"dates": {
+				"start": "2023-10-17",
+				"maintenance": "2024-04-01",
+				"end": "2024-06-01"
+			},
+			"current": "end"
+		}
+	},
+	"v20": {
+		"codename": "Iron",
+		"lts": {
+			"newest": "v20.20.2",
+			"oldest": "v20.9.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2023-04-18",
+				"lts": "2023-10-24",
+				"maintenance": "2024-10-22",
+				"end": "2026-04-30"
+			},
+			"current": "end"
+		}
+	},
+	"v19": {
+		"phases": {
+			"dates": {
+				"start": "2022-10-18",
+				"maintenance": "2023-04-01",
+				"end": "2023-06-01"
+			},
+			"current": "end"
+		}
+	},
+	"v18": {
+		"codename": "Hydrogen",
+		"lts": {
+			"newest": "v18.20.8",
+			"oldest": "v18.12.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2022-04-19",
+				"lts": "2022-10-25",
+				"maintenance": "2023-10-18",
+				"end": "2025-04-30"
+			},
+			"current": "end"
+		}
+	},
+	"v17": {
+		"phases": {
+			"dates": {
+				"start": "2021-10-19",
+				"maintenance": "2022-04-01",
+				"end": "2022-06-01"
+			},
+			"current": "end"
+		}
+	},
+	"v16": {
+		"codename": "Gallium",
+		"lts": {
+			"newest": "v16.20.2",
+			"oldest": "v16.13.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2021-04-20",
+				"lts": "2021-10-26",
+				"maintenance": "2022-10-18",
+				"end": "2023-09-11"
+			},
+			"current": "end"
+		}
+	},
+	"v15": {
+		"phases": {
+			"dates": {
+				"start": "2020-10-20",
+				"maintenance": "2021-04-01",
+				"end": "2021-06-01"
+			},
+			"current": "end"
+		}
+	},
+	"v14": {
+		"codename": "Fermium",
+		"lts": {
+			"newest": "v14.21.3",
+			"oldest": "v14.15.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2020-04-21",
+				"lts": "2020-10-27",
+				"maintenance": "2021-10-19",
+				"end": "2023-04-30"
+			},
+			"current": "end"
+		}
+	},
+	"v13": {
+		"phases": {
+			"dates": {
+				"start": "2019-10-22",
+				"maintenance": "2020-04-01",
+				"end": "2020-06-01"
+			},
+			"current": "end"
+		}
+	},
+	"v12": {
+		"codename": "Erbium",
+		"lts": {
+			"newest": "v12.22.12",
+			"oldest": "v12.13.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2019-04-23",
+				"lts": "2019-10-21",
+				"maintenance": "2020-11-30",
+				"end": "2022-04-30"
+			},
+			"current": "end"
+		}
+	},
+	"v11": {
+		"phases": {
+			"dates": {
+				"start": "2018-10-23",
+				"maintenance": "2019-04-22",
+				"end": "2019-06-01"
+			},
+			"current": "end"
+		}
+	},
+	"v10": {
+		"codename": "Dubnium",
+		"lts": {
+			"newest": "v10.24.1",
+			"oldest": "v10.13.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2018-04-24",
+				"lts": "2018-10-30",
+				"maintenance": "2020-05-19",
+				"end": "2021-04-30"
+			},
+			"current": "end"
+		}
+	},
+	"v9": {
+		"phases": {
+			"dates": {
+				"start": "2017-10-01",
+				"maintenance": "2018-04-01",
+				"end": "2018-06-30"
+			},
+			"current": "end"
+		}
+	},
+	"v8": {
+		"codename": "Carbon",
+		"lts": {
+			"newest": "v8.17.0",
+			"oldest": "v8.9.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2017-05-30",
+				"lts": "2017-10-31",
+				"maintenance": "2019-01-01",
+				"end": "2019-12-31"
+			},
+			"current": "end"
+		}
+	},
+	"v7": {
+		"phases": {
+			"dates": {
+				"start": "2016-10-25",
+				"maintenance": "2017-04-30",
+				"end": "2017-06-30"
+			},
+			"current": "end"
+		}
+	},
+	"v6": {
+		"codename": "Boron",
+		"lts": {
+			"newest": "v6.17.1",
+			"oldest": "v6.9.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2016-04-26",
+				"lts": "2016-10-18",
+				"maintenance": "2018-04-30",
+				"end": "2019-04-30"
+			},
+			"current": "end"
+		}
+	},
+	"v5": {
+		"phases": {
+			"dates": {
+				"start": "2015-10-29",
+				"maintenance": "2016-04-30",
+				"end": "2016-06-30"
+			},
+			"current": "end"
+		}
+	},
+	"v4": {
+		"codename": "Argon",
+		"lts": {
+			"newest": "v4.9.1",
+			"oldest": "v4.2.0"
+		},
+		"phases": {
+			"dates": {
+				"start": "2015-09-08",
+				"lts": "2015-10-12",
+				"maintenance": "2017-04-01",
+				"end": "2018-04-30"
+			},
+			"current": "end"
+		}
+	},
+	"v0.12": {
+		"phases": {
+			"dates": {
+				"start": "2015-02-06",
+				"end": "2016-12-31"
+			},
+			"current": "end"
+		}
+	},
+	"v0.11": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.10": {
+		"phases": {
+			"dates": {
+				"start": "2013-03-11",
+				"end": "2016-10-31"
+			},
+			"current": "end"
+		}
+	},
+	"v0.9": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.8": {
+		"phases": {
+			"dates": {
+				"start": "2012-06-25",
+				"end": "2014-07-31"
+			},
+			"current": "end"
+		}
+	},
+	"v0.7": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.6": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.5": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.4": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.3": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.2": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	},
+	"v0.1": {
+		"phases": {
+			"dates": {},
+			"current": "end"
+		}
+	}
+}

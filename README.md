@@ -46,6 +46,14 @@ at build time the site asks GitHub's GraphQL API for every GitHub project's star
 GITHUB_TOKEN=$(gh auth token) pnpm build
 ```
 
+## charts
+
+a project's chart is a folder, `src/lib/charts/<slug>/`. its `data.server.ts` exports a `load()` that reads the chart's data at build time, and its `Chart.svelte` draws that data. the project page picks both up by slug, so adding a chart adds a folder and touches nothing else.
+
+the shared pieces live in `src/lib/chart/`: a UTC time scale that places marks in percentages (so a prerendered chart fits any width without script), the year axis, the timeline, a detail panel whose items open from `#id` links even with JavaScript off, and a frame with the one-sentence summary and every value as a table. charts are ink only, and nothing moves on its own.
+
+nodevu's release lines come from `data/support.json` in the installed `@nodevu/static`, so the chart changes when that package is bumped and the site deploys.
+
 ## scripts
 
 | script                        | what it does                                                                   |

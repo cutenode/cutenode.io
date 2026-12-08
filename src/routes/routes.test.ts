@@ -49,6 +49,14 @@ describe('routes', () => {
 		});
 	});
 
+	it("gives nodevu its chart's data at build, and a project without a chart none", async () => {
+		const nodevu = await loadProject(event<typeof loadProject>({ params: { slug: 'nodevu' } }));
+		const docov = await loadProject(event<typeof loadProject>({ params: { slug: 'docov' } }));
+
+		expect(nodevu.chartData).toMatchObject({ lines: expect.arrayContaining([expect.objectContaining({ id: 'v22' })]) });
+		expect(docov.chartData).toBeUndefined();
+	});
+
 	it('draws a preview image for the index', async () => {
 		const index = await indexOg(event<typeof indexOg>({}));
 
