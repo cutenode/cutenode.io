@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
 	import { expect, within } from 'storybook/test';
 	import type { Project } from '#lib/project.ts';
 	import { ACTIVE, ARCHIVED, LONG_DESCRIPTION, LONG_NAME, NO_STARS, TANGLED, WITH_LINKS } from '#lib/fixtures.ts';

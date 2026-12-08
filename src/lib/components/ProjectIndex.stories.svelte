@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
 	import { expect, within } from 'storybook/test';
 	import type { ProjectGroup } from '#lib/project.ts';
 	import { ACTIVE_GROUP, ARCHIVED_GROUP, TANGLED_GROUP } from '#lib/fixtures.ts';

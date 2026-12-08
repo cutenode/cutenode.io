@@ -1,5 +1,6 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
+	import { goto, link } from '@storybook/sveltekit/navigation.mock';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 	import Chart from './Chart.svelte';
 	import { ALL_ENDED, EMPTY, LATEST, TWO_LINES } from './fixtures.ts';
@@ -36,6 +37,8 @@
 		await userEvent.hover(v20);
 		await expect(shownDetail(canvasElement)?.id).toBe('v20');
 		await userEvent.click(v20);
+		// Picking a line puts it in the address, so the view can be shared.
+		await expect(goto).toHaveBeenCalledWith('#v20', { shallow: true, replace: true });
 		await userEvent.unhover(v20);
 		// Clicked, so it stays once the pointer leaves.
 		await expect(shownDetail(canvasElement)?.id).toBe('v20');
@@ -64,7 +67,12 @@
 		location.hash = 'v22';
 		await waitFor(() => expect(shownDetail(canvasElement)?.id).toBe('v22'));
 		await expect(shownDetail(canvasElement)).toHaveTextContent('maintenance LTS until apr 30, 2027 (144 days)');
-		await expect(within(canvasElement).getByRole('link', { name: 'link to v22' })).toHaveAttribute('href', '#v22');
+
+		const v22Link = within(canvasElement).getByRole('link', { name: 'link to v22' });
+
+		await expect(v22Link).toHaveAttribute('href', '#v22');
+		await userEvent.click(v22Link);
+		await expect(link).toHaveBeenCalledWith('#v22', expect.anything());
 		history.replaceState(null, '', location.pathname + location.search);
 	}}
 />
