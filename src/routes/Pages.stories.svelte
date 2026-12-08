@@ -1,6 +1,8 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { expect, within } from 'storybook/test';
+	import { defineMeta } from '@storybook/sveltekit';
+	import { link } from '@storybook/sveltekit/navigation.mock';
+	import { expect, userEvent, within } from 'storybook/test';
+	import { page } from '$app/state';
 	import { ACTIVE_GROUP, ARCHIVED_GROUP, TANGLED_GROUP } from '#lib/fixtures.ts';
 	import ErrorPage from './+error.svelte';
 	import Layout from './+layout.svelte';
@@ -13,15 +15,15 @@
 	name="Index"
 	asChild
 	play={async ({ canvasElement }) => {
-		const page = within(canvasElement);
+		const canvas = within(canvasElement);
 
-		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-		await expect(page.getAllByRole('heading', { level: 2 }).map((heading) => heading.id)).toEqual([
+		await expect(canvas.getByRole('heading', { level: 1 })).toBeVisible();
+		await expect(canvas.getAllByRole('heading', { level: 2 }).map((heading) => heading.id)).toEqual([
 			'active-heading',
 			'tangled-heading',
 			'archived-heading'
 		]);
-		await expect(page.getByRole('link', { name: 'skip to content' })).toHaveAttribute('href', '#main');
+		await expect(canvas.getByRole('link', { name: 'skip to content' })).toHaveAttribute('href', '#main');
 	}}
 >
 	<Layout params={{}} data={{}}>
@@ -52,12 +54,17 @@
 <Story
 	name="Not found"
 	asChild
-	parameters={{ sveltekit_experimental: { state: { page: { status: 404 } } } }}
+	beforeEach={() => {
+		page.status = 404;
+	}}
 	play={async ({ canvasElement }) => {
-		const page = within(canvasElement);
+		const canvas = within(canvasElement);
+		const allProjects = canvas.getByRole('link', { name: 'see all projects' });
 
-		await expect(page.getByRole('heading', { level: 1, name: 'nothing lives here' })).toBeVisible();
-		await expect(page.getByRole('link', { name: 'see all projects' })).toHaveAttribute('href', '/');
+		await expect(canvas.getByRole('heading', { level: 1, name: 'nothing lives here' })).toBeVisible();
+		await expect(allProjects).toHaveAttribute('href', '/');
+		await userEvent.click(allProjects);
+		await expect(link).toHaveBeenCalledWith('/', expect.anything());
 	}}
 >
 	<Layout params={{}} data={{}}>
@@ -68,7 +75,9 @@
 <Story
 	name="Error"
 	asChild
-	parameters={{ sveltekit_experimental: { state: { page: { status: 500 } } } }}
+	beforeEach={() => {
+		page.status = 500;
+	}}
 	play={async ({ canvasElement }) => {
 		await expect(within(canvasElement).getByRole('heading', { level: 1, name: 'something broke' })).toBeVisible();
 	}}
