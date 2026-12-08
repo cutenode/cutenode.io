@@ -1,3 +1,5 @@
 engineStrict: true
 allowBuilds:
   esbuild: true
+minimumReleaseAgeExclude:
+  - '@nodevu/static@2.0.0'
