@@ -30,7 +30,7 @@
 	}}
 >
 	<Layout params={{}} data={{}}>
-		<ProjectPage data={{ project: WITH_LINKS }} params={{ slug: 'tsdocrs' }} form={undefined} />
+		<ProjectPage data={{ project: WITH_LINKS, chart: undefined }} params={{ slug: 'tsdocrs' }} form={undefined} />
 	</Layout>
 </Story>
 
@@ -45,7 +45,7 @@
 		await expect(page.queryByRole('heading', { level: 2, name: 'about' })).toBeNull();
 	}}
 >
-	<ProjectPage data={{ project: { ...TANGLED, html: '' } }} params={{ slug: 'upvote.at' }} form={undefined} />
+	<ProjectPage data={{ project: { ...TANGLED, html: '' }, chart: undefined }} params={{ slug: 'upvote.at' }} form={undefined} />
 </Story>
 
 <Story
@@ -55,15 +55,15 @@
 		await expect(within(canvasElement).queryByText(/ stars$/)).toBeNull();
 	}}
 >
-	<ProjectPage data={{ project: NO_STARS }} params={{ slug: 'remain-e2e' }} form={undefined} />
+	<ProjectPage data={{ project: NO_STARS, chart: undefined }} params={{ slug: 'remain-e2e' }} form={undefined} />
 </Story>
 
 <Story name="Long name" asChild>
-	<ProjectPage data={{ project: LONG_NAME }} params={{ slug: 'retro-weekly-organization-retrospectives' }} form={undefined} />
+	<ProjectPage data={{ project: LONG_NAME, chart: undefined }} params={{ slug: 'retro-weekly-organization-retrospectives' }} form={undefined} />
 </Story>
 
 <Story name="Long description" asChild>
-	<ProjectPage data={{ project: LONG_DESCRIPTION }} params={{ slug: 'remain' }} form={undefined} />
+	<ProjectPage data={{ project: LONG_DESCRIPTION, chart: undefined }} params={{ slug: 'remain' }} form={undefined} />
 </Story>
 
 <Story
@@ -91,7 +91,7 @@
 	}}
 >
 	<Layout params={{}} data={{}}>
-		<ProjectPage data={{ project: HOMEPAGE }} params={{ slug: 'workistrator' }} form={undefined} />
+		<ProjectPage data={{ project: HOMEPAGE, chart: undefined }} params={{ slug: 'workistrator' }} form={undefined} />
 	</Layout>
 </Story>
 
@@ -105,7 +105,7 @@
 		await expect(page.queryByRole('heading', { level: 2, name: 'options' })).toBeNull();
 	}}
 >
-	<ProjectPage data={{ project: OWN_SITE }} params={{ slug: 'nodevu' }} form={undefined} />
+	<ProjectPage data={{ project: OWN_SITE, chart: undefined }} params={{ slug: 'nodevu' }} form={undefined} />
 </Story>
 
 <Story
@@ -127,5 +127,5 @@
 		);
 	}}
 >
-	<ProjectPage data={{ project: HOMEPAGE }} params={{ slug: 'workistrator' }} form={undefined} />
+	<ProjectPage data={{ project: HOMEPAGE, chart: undefined }} params={{ slug: 'workistrator' }} form={undefined} />
 </Story>

@@ -87,6 +87,11 @@
 		</PageSection>
 	{/if}
 
+	<!-- The project's chart, when it has one (src/lib/charts/<slug>/): its own section, right after the write-up. -->
+	{#if data.chart}
+		<data.chart.Component data={data.chart.data} />
+	{/if}
+
 	{#if project.install && showInstall}
 		<PageSection id="install" label="get started">
 			{#each project.install as step (step.command)}
