@@ -25,7 +25,8 @@
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build",
 		"deploy": "railway up --detach",
-		"serve": "sh scripts/serve.sh"
+		"serve": "sh scripts/serve.sh",
+		"stats:types": "node scripts/stats-types.ts"
 	},
 	"dependencies": {
 		"@nodevu/static": "^2.0.0",
@@ -54,6 +55,7 @@
 		"@types/node": "^24",
 		"@vitest/browser-playwright": "^5.1.0",
 		"@vitest/coverage-v8": "^5.1.0",
+		"json-schema-to-typescript": "^16.0.0",
 		"oxfmt": "^0.79.0",
 		"oxlint": "^1.94.0",
 		"oxlint-tsgolint": "^7.0.2007",

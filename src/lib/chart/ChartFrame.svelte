@@ -25,7 +25,7 @@
 		<summary>{table.label}</summary>
 		<!-- A wide table scrolls sideways, and a scrolling region has to take focus for keyboard users. -->
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<div class="scroll" tabindex="0" role="group" aria-label={table.label}>
+		<div class="table-scroll" tabindex="0" role="group" aria-label={table.label}>
 			<table>
 				<thead>
 					<tr>
@@ -65,28 +65,7 @@
 		cursor: pointer;
 	}
 
-	.scroll {
-		overflow-x: auto;
+	.table-scroll {
 		margin-top: var(--gap-tight);
-		scrollbar-color: var(--ink-soft) transparent;
-	}
-
-	/* Rows are set apart by space alone, like every list on the site. */
-	table {
-		border-collapse: collapse;
-		font-size: var(--text-small);
-		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
-	}
-
-	th,
-	td {
-		padding: var(--space-1) var(--space-5) var(--space-1) 0;
-		text-align: left;
-		vertical-align: baseline;
-	}
-
-	thead th {
-		color: var(--ink-soft);
 	}
 </style>

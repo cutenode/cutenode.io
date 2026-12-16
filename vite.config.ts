@@ -56,16 +56,18 @@ export default defineConfig({
 		coverage: {
 			provider: 'v8',
 			include: ['src/**/*.{ts,svelte}', 'scripts/**/*.ts'],
-			// The root layout's server file only sets page options, which the build exercises, and story-coverage.ts only
-			// prints what its tested library returns.
+			// The root layout's server file only sets page options, which the build exercises; story-coverage.ts and
+			// stats-types.ts only run their tested libraries; types.gen.ts holds types alone.
 			exclude: [
 				'src/**/*.{test,spec,stories}.*',
 				'src/app.d.ts',
 				'src/routes/+layout.server.ts',
 				'scripts/**/*.test.ts',
-				'scripts/story-coverage.ts'
+				'scripts/story-coverage.ts',
+				'scripts/stats-types.ts',
+				'src/lib/stats/types.gen.ts'
 			],
-			thresholds: { lines: 99.8, functions: 99.9, branches: 87, statements: 99.5 }
+			thresholds: { lines: 99.8, functions: 99.9, branches: 89.5, statements: 99.6 }
 		},
 		projects: [
 			{

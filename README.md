@@ -54,6 +54,14 @@ the shared pieces live in `src/lib/chart/`: a UTC time scale that places marks i
 
 nodevu's release lines come from `data/support.json` in the installed `@nodevu/static`, so the chart changes when that package is bumped and the site deploys.
 
+## stats
+
+`src/lib/stats/` reads [cutenode/stats](https://github.com/cutenode/stats), the live stats API, at build time. `loadProjectStats(slug)` fetches a project's metrics and each one's envelope. When the API can't be reached, it logs why and returns `unavailable`, so the build carries on. `VITE_STATS_API` points it somewhere other than https://stats.cutenode.io, like a local `wrangler dev`.
+
+each metric names a view (stat, timeseries, table or list), and `StatView`, `TimeseriesView`, `TableView` and `ListView` draw any metric whose data has that view's shape, with loading, empty, unsupported, stale and error states.
+
+the types for each metric's data are generated from the API's JSON Schemas: `schemas.json` is a snapshot of `/v1/schemas`, and `pnpm stats:types` writes `types.gen.ts` from it. `STATS_API=http://localhost:8787 pnpm stats:types` refreshes the snapshot from that API first.
+
 ## scripts
 
 | script                        | what it does                                                                   |
@@ -63,6 +71,7 @@ nodevu's release lines come from `data/support.json` in the installed `@nodevu/s
 | `pnpm run deploy`             | deploys this checkout to Railway (`pnpm deploy` is pnpm's own command)         |
 | `pnpm build`                  | the static site in `build/`                                                    |
 | `pnpm serve`                  | `build/` at http://localhost:4180, through the Caddyfile, as Railway serves it |
+| `pnpm stats:types`            | the stats API's data types from `src/lib/stats/schemas.json` (see stats)       |
 | `pnpm storybook`              | components and pages in every state, light and dark                            |
 | `pnpm test` / `test:coverage` | unit, component and story tests (Vitest), with coverage thresholds             |
 | `pnpm test:e2e`               | Playwright on `pnpm serve`, desktop and phone, axe in both themes              |

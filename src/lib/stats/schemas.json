@@ -1,0 +1,413 @@
+{
+	"activity@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"timezone": {
+				"type": "string"
+			},
+			"method": {
+				"type": "string",
+				"const": "rebuilt"
+			},
+			"daily": {
+				"type": "array",
+				"items": {
+					"type": "object",
+					"properties": {
+						"day": {
+							"type": "string"
+						},
+						"issues_opened": {
+							"type": "number"
+						},
+						"prs_opened": {
+							"type": "number"
+						},
+						"completed": {
+							"type": "number"
+						},
+						"not_planned": {
+							"type": "number"
+						},
+						"other_closed": {
+							"type": "number"
+						},
+						"merged": {
+							"type": "number"
+						},
+						"closed_unmerged": {
+							"type": "number"
+						}
+					},
+					"required": [
+						"day",
+						"issues_opened",
+						"prs_opened",
+						"completed",
+						"not_planned",
+						"other_closed",
+						"merged",
+						"closed_unmerged"
+					],
+					"additionalProperties": false
+				}
+			}
+		},
+		"required": ["timezone", "method", "daily"],
+		"additionalProperties": false
+	},
+	"backlog@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"timezone": {
+				"type": "string"
+			},
+			"method": {
+				"type": "string",
+				"const": "rebuilt"
+			},
+			"samples": {
+				"type": "array",
+				"items": {
+					"type": "object",
+					"properties": {
+						"day": {
+							"type": "string"
+						},
+						"issues": {
+							"type": "object",
+							"properties": {
+								"open": {
+									"type": "number"
+								},
+								"lt_7d": {
+									"type": "number"
+								},
+								"d7_30": {
+									"type": "number"
+								},
+								"d30_90": {
+									"type": "number"
+								},
+								"gt_90d": {
+									"type": "number"
+								}
+							},
+							"required": ["open", "lt_7d", "d7_30", "d30_90", "gt_90d"],
+							"additionalProperties": false
+						},
+						"prs": {
+							"type": "object",
+							"properties": {
+								"open": {
+									"type": "number"
+								},
+								"lt_7d": {
+									"type": "number"
+								},
+								"d7_30": {
+									"type": "number"
+								},
+								"d30_90": {
+									"type": "number"
+								},
+								"gt_90d": {
+									"type": "number"
+								}
+							},
+							"required": ["open", "lt_7d", "d7_30", "d30_90", "gt_90d"],
+							"additionalProperties": false
+						}
+					},
+					"required": ["day", "issues", "prs"],
+					"additionalProperties": false
+				}
+			}
+		},
+		"required": ["timezone", "method", "samples"],
+		"additionalProperties": false
+	},
+	"conformance@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"available": {
+				"type": "boolean"
+			},
+			"passed": {
+				"type": ["number", "null"]
+			},
+			"total": {
+				"type": ["number", "null"]
+			},
+			"percent": {
+				"type": ["number", "null"]
+			},
+			"snapshots_matched": {
+				"type": ["number", "null"]
+			},
+			"snapshots_total": {
+				"type": ["number", "null"]
+			},
+			"upstream_commit": {
+				"type": ["string", "null"]
+			},
+			"upstream_date": {
+				"type": ["string", "null"]
+			}
+		},
+		"required": [
+			"available",
+			"passed",
+			"total",
+			"percent",
+			"snapshots_matched",
+			"snapshots_total",
+			"upstream_commit",
+			"upstream_date"
+		],
+		"additionalProperties": false
+	},
+	"docs-coverage@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"available": {
+				"type": "boolean"
+			},
+			"percent": {
+				"type": ["number", "null"]
+			},
+			"documented": {
+				"type": ["number", "null"]
+			},
+			"total": {
+				"type": ["number", "null"]
+			}
+		},
+		"required": ["available", "percent", "documented", "total"],
+		"additionalProperties": false
+	},
+	"downloads@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"registry": {
+				"type": "string",
+				"enum": ["npm", "crates"]
+			},
+			"package": {
+				"type": "string"
+			},
+			"daily": {
+				"type": "array",
+				"items": {
+					"type": "object",
+					"properties": {
+						"day": {
+							"type": "string"
+						},
+						"total": {
+							"type": "number"
+						}
+					},
+					"required": ["day", "total"],
+					"additionalProperties": false
+				}
+			},
+			"total": {
+				"type": "number"
+			}
+		},
+		"required": ["registry", "package", "daily", "total"],
+		"additionalProperties": false
+	},
+	"health@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"stars": {
+				"default": null,
+				"type": ["number", "null"]
+			},
+			"forks": {
+				"default": null,
+				"type": ["number", "null"]
+			},
+			"open_issues": {
+				"default": null,
+				"type": ["number", "null"]
+			},
+			"open_prs": {
+				"default": null,
+				"type": ["number", "null"]
+			},
+			"pushed_at": {
+				"default": null,
+				"anyOf": [
+					{
+						"type": "string",
+						"format": "date-time",
+						"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+					},
+					{
+						"type": "null"
+					}
+				]
+			}
+		},
+		"required": ["stars", "forks", "open_issues", "open_prs", "pushed_at"],
+		"additionalProperties": false
+	},
+	"release-lines@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"columns": {
+				"type": "array",
+				"items": {
+					"type": "string"
+				}
+			},
+			"rows": {
+				"type": "array",
+				"items": {
+					"type": "array",
+					"items": {
+						"type": ["string", "number", "null"]
+					}
+				}
+			}
+		},
+		"required": ["columns", "rows"],
+		"additionalProperties": false
+	},
+	"releases@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"items": {
+				"type": "array",
+				"items": {
+					"type": "object",
+					"properties": {
+						"version": {
+							"type": "string"
+						},
+						"published_at": {
+							"anyOf": [
+								{
+									"type": "string",
+									"format": "date-time",
+									"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"prerelease": {
+							"type": "boolean"
+						},
+						"url": {
+							"type": ["string", "null"]
+						},
+						"source": {
+							"type": "string",
+							"enum": ["github", "tangled-tag", "npm", "crates"]
+						}
+					},
+					"required": ["version", "published_at", "prerelease", "url", "source"],
+					"additionalProperties": false
+				}
+			}
+		},
+		"required": ["items"],
+		"additionalProperties": false
+	},
+	"test-coverage@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"available": {
+				"type": "boolean"
+			},
+			"statements": {
+				"type": ["number", "null"]
+			},
+			"branches": {
+				"type": ["number", "null"]
+			},
+			"functions": {
+				"type": ["number", "null"]
+			},
+			"lines": {
+				"type": ["number", "null"]
+			}
+		},
+		"required": ["available", "statements", "branches", "functions", "lines"],
+		"additionalProperties": false
+	},
+	"waiting@1": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"items": {
+				"type": "array",
+				"items": {
+					"type": "object",
+					"properties": {
+						"number": {
+							"type": "number"
+						},
+						"title": {
+							"type": "string"
+						},
+						"url": {
+							"type": ["string", "null"]
+						},
+						"author": {
+							"type": ["string", "null"]
+						},
+						"age_days": {
+							"type": "number"
+						},
+						"comments": {
+							"type": ["number", "null"]
+						},
+						"reviews": {
+							"type": ["number", "null"]
+						},
+						"first_maintainer_response_at": {
+							"anyOf": [
+								{
+									"type": "string",
+									"format": "date-time",
+									"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+								},
+								{
+									"type": "null"
+								}
+							]
+						}
+					},
+					"required": [
+						"number",
+						"title",
+						"url",
+						"author",
+						"age_days",
+						"comments",
+						"reviews",
+						"first_maintainer_response_at"
+					],
+					"additionalProperties": false
+				}
+			}
+		},
+		"required": ["items"],
+		"additionalProperties": false
+	}
+}
