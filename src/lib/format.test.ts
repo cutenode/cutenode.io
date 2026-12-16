@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { day, nameParts, stars } from './format.ts';
+import { count, day, nameParts, stars } from './format.ts';
 
 describe('format', () => {
 	it('writes days in lowercase, in UTC', () => {
@@ -17,5 +17,10 @@ describe('format', () => {
 		expect(stars(2112)).toBe('2,112 stars');
 		expect(stars(1)).toBe('1 star');
 		expect(stars(0)).toBe('0 stars');
+	});
+
+	it('counts anything the same way', () => {
+		expect(count(1, 'pull request')).toBe('1 pull request');
+		expect(count(1234, 'download')).toBe('1,234 downloads');
 	});
 });

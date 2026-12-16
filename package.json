@@ -11,6 +11,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
+		"build:offline": "VITE_STATS_API=http://127.0.0.1:9 vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm test:e2e && pnpm test:lighthouse",
@@ -20,8 +21,8 @@
 		"format:check": "oxfmt --check",
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
-		"test:e2e": "pnpm build && playwright test",
-		"test:lighthouse": "pnpm build && lhci autorun",
+		"test:e2e": "pnpm build:offline && playwright test",
+		"test:lighthouse": "pnpm build:offline && lhci autorun",
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build",
 		"deploy": "railway up --detach",

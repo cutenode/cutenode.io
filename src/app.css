@@ -236,6 +236,22 @@ pre {
 	margin-right: var(--space-2);
 }
 
+/* A metric's items (releases, waiting pull requests) rather than the page's links, so they sit closer than the index's
+   3rem. Details that wrap under an item keep the item gap between their lines, since their text is trimmed to cap
+   height. */
+.rows.items {
+	margin-bottom: var(--gap-block);
+}
+
+.rows.items > li {
+	padding-block: var(--space-3);
+}
+
+.rows.items ul.details {
+	row-gap: var(--gap-item);
+	margin: var(--gap-item) 0 0;
+}
+
 /* A table of values: a chart's every value, a metric's rows. Rows are set apart by space alone, like every list on the
    site, and a wide table scrolls sideways in its own frame (which takes focus, for keyboard users). */
 .table-scroll {

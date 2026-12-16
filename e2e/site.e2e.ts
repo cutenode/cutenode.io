@@ -36,6 +36,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
 				'https://github.com/cutenode/tsdocrs'
 			);
 			await expect(page.getByRole('link', { name: 'crates.io' })).toBeVisible();
+			// e2e builds with no stats API (build:offline), so the page goes without its stats section and nothing else.
+			await expect(page.getByRole('heading', { level: 2, name: 'stats' })).toHaveCount(0);
 			await noSidewaysScroll(page);
 			await noAxeViolations(page);
 		});

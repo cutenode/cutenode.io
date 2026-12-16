@@ -12,8 +12,12 @@
 	} from '#lib/fixtures.ts';
 	import Layout from '../+layout.svelte';
 	import ProjectPage from './+page.svelte';
+	import { PROJECT_STATS } from '#lib/stats/fixtures.ts';
 
 	const { Story } = defineMeta({ title: 'Pages/Project' });
+
+	// What every build reads today, while the stats API has no address: the page goes without its stats section.
+	const NO_STATS = { status: 'unavailable' } as const;
 </script>
 
 <Story
@@ -30,7 +34,7 @@
 	}}
 >
 	<Layout params={{}} data={{}}>
-		<ProjectPage data={{ project: WITH_LINKS, chart: undefined }} params={{ slug: 'tsdocrs' }} form={undefined} />
+		<ProjectPage data={{ project: WITH_LINKS, chart: undefined, stats: NO_STATS }} params={{ slug: 'tsdocrs' }} form={undefined} />
 	</Layout>
 </Story>
 
@@ -45,7 +49,7 @@
 		await expect(page.queryByRole('heading', { level: 2, name: 'about' })).toBeNull();
 	}}
 >
-	<ProjectPage data={{ project: { ...TANGLED, html: '' }, chart: undefined }} params={{ slug: 'upvote.at' }} form={undefined} />
+	<ProjectPage data={{ project: { ...TANGLED, html: '' }, chart: undefined, stats: NO_STATS }} params={{ slug: 'upvote.at' }} form={undefined} />
 </Story>
 
 <Story
@@ -55,15 +59,15 @@
 		await expect(within(canvasElement).queryByText(/ stars$/)).toBeNull();
 	}}
 >
-	<ProjectPage data={{ project: NO_STARS, chart: undefined }} params={{ slug: 'remain-e2e' }} form={undefined} />
+	<ProjectPage data={{ project: NO_STARS, chart: undefined, stats: NO_STATS }} params={{ slug: 'remain-e2e' }} form={undefined} />
 </Story>
 
 <Story name="Long name" asChild>
-	<ProjectPage data={{ project: LONG_NAME, chart: undefined }} params={{ slug: 'retro-weekly-organization-retrospectives' }} form={undefined} />
+	<ProjectPage data={{ project: LONG_NAME, chart: undefined, stats: NO_STATS }} params={{ slug: 'retro-weekly-organization-retrospectives' }} form={undefined} />
 </Story>
 
 <Story name="Long description" asChild>
-	<ProjectPage data={{ project: LONG_DESCRIPTION, chart: undefined }} params={{ slug: 'remain' }} form={undefined} />
+	<ProjectPage data={{ project: LONG_DESCRIPTION, chart: undefined, stats: NO_STATS }} params={{ slug: 'remain' }} form={undefined} />
 </Story>
 
 <Story
@@ -91,7 +95,7 @@
 	}}
 >
 	<Layout params={{}} data={{}}>
-		<ProjectPage data={{ project: HOMEPAGE, chart: undefined }} params={{ slug: 'workistrator' }} form={undefined} />
+		<ProjectPage data={{ project: HOMEPAGE, chart: undefined, stats: NO_STATS }} params={{ slug: 'workistrator' }} form={undefined} />
 	</Layout>
 </Story>
 
@@ -105,7 +109,7 @@
 		await expect(page.queryByRole('heading', { level: 2, name: 'options' })).toBeNull();
 	}}
 >
-	<ProjectPage data={{ project: OWN_SITE, chart: undefined }} params={{ slug: 'nodevu' }} form={undefined} />
+	<ProjectPage data={{ project: OWN_SITE, chart: undefined, stats: NO_STATS }} params={{ slug: 'nodevu' }} form={undefined} />
 </Story>
 
 <Story
@@ -127,5 +131,28 @@
 		);
 	}}
 >
-	<ProjectPage data={{ project: HOMEPAGE, chart: undefined }} params={{ slug: 'workistrator' }} form={undefined} />
+	<ProjectPage data={{ project: HOMEPAGE, chart: undefined, stats: NO_STATS }} params={{ slug: 'workistrator' }} form={undefined} />
+</Story>
+
+<Story
+	name="With stats"
+	asChild
+	play={async ({ canvasElement }) => {
+		const page = within(canvasElement);
+
+		// Stats are reference, so they come after everything about using the project, just before the links.
+		await expect(page.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
+			'about',
+			'get started',
+			'features',
+			'stats',
+			'links'
+		]);
+		await expect(page.getByRole('heading', { level: 3, name: 'backlog' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'docs: explain the release schedule fields' })).toBeVisible();
+	}}
+>
+	<Layout params={{}} data={{}}>
+		<ProjectPage data={{ project: OWN_SITE, chart: undefined, stats: PROJECT_STATS }} params={{ slug: 'nodevu' }} form={undefined} />
+	</Layout>
 </Story>

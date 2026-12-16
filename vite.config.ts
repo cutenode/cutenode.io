@@ -67,7 +67,7 @@ export default defineConfig({
 				'scripts/stats-types.ts',
 				'src/lib/stats/types.gen.ts'
 			],
-			thresholds: { lines: 99.8, functions: 99.9, branches: 89.5, statements: 99.6 }
+			thresholds: { lines: 99.85, functions: 99.9, branches: 90.4, statements: 99.65 }
 		},
 		projects: [
 			{

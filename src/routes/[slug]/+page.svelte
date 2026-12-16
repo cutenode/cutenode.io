@@ -3,6 +3,7 @@
 	import PageSection from '#lib/components/PageSection.svelte';
 	import ProjectName from '#lib/components/ProjectName.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import ProjectStats from '#lib/stats/ProjectStats.svelte';
 	import { day, stars } from '#lib/format.ts';
 	import { issuesUrl, registryName } from '#lib/project.ts';
 	import { SITE_NAME, SITE_URL } from '#lib/site.ts';
@@ -153,6 +154,9 @@
 			</dl>
 		</PageSection>
 	{/if}
+
+	<!-- Live numbers from the stats API, read at build: reference, so they come after everything about using it. -->
+	<ProjectStats stats={data.stats} />
 
 	<PageSection id="links" label="links">
 		<ul class="rows">
