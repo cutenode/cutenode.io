@@ -4,6 +4,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import { DEFAULT_STATS_API } from './src/lib/stats/api.ts';
 
 // One per project: Vitest writes each project's name into its browser config.
 const browser = () => ({
@@ -12,6 +13,17 @@ const browser = () => ({
 	provider: playwright(),
 	instances: [{ browser: 'chromium' as const }]
 });
+
+// The one origin the browser may read from besides the site: the stats API, for panels past fresh_until and the index's
+// prefetch. Read from the environment, as build:offline sets it: a .env file would reach the client but not this.
+const STATS_ORIGIN = new URL(process.env.VITE_STATS_API || DEFAULT_STATS_API).origin;
+
+// An origin in the shape SvelteKit's CSP types take: a host with a dot in it (127.0.0.1 counts), or localhost.
+type Origin = `${string}://${string}.${string}` | `${string}://localhost` | `${string}://localhost:${number}`;
+
+const isOrigin = (origin: string): origin is Origin => /^[a-z]+:\/\/([^/]+\.[^/]+|localhost(:\d+)?)$/.test(origin);
+
+if (!isOrigin(STATS_ORIGIN)) throw new Error(`the CSP can't name VITE_STATS_API's origin, ${STATS_ORIGIN}`);
 
 const STORYBOOK = fileURLToPath(new URL('.storybook', import.meta.url));
 
@@ -42,6 +54,7 @@ export default defineConfig({
 				mode: 'hash',
 				directives: {
 					'default-src': ['self'],
+					'connect-src': ['self', STATS_ORIGIN],
 					'img-src': ['self', 'data:'],
 					'style-src': ['self', 'unsafe-inline'],
 					'font-src': ['self'],
@@ -67,7 +80,7 @@ export default defineConfig({
 				'scripts/stats-types.ts',
 				'src/lib/stats/types.gen.ts'
 			],
-			thresholds: { lines: 99.85, functions: 99.9, branches: 90.4, statements: 99.65 }
+			thresholds: { lines: 99.85, functions: 99.9, branches: 90.6, statements: 99.65 }
 		},
 		projects: [
 			{

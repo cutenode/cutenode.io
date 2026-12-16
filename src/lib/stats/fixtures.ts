@@ -185,3 +185,17 @@ export const PROJECT_STATS: ProjectStats = {
 		{ summary: summary('docs-coverage', 'stat'), state: envelope('docs-coverage', DOCS_COVERAGE) }
 	]
 };
+
+/** A stats API that serves `routes` and 404s everything else, recording what it was asked for. */
+export const statsApi = (routes: Record<string, unknown>) => {
+	const asked: string[] = [];
+	const fetcher: typeof fetch = async (input) => {
+		const url = new URL(input instanceof Request ? input.url : input);
+
+		asked.push(url.href);
+
+		return url.pathname in routes ? Response.json(routes[url.pathname]) : new Response('not found', { status: 404 });
+	};
+
+	return { asked, fetcher };
+};

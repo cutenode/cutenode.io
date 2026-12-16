@@ -27,7 +27,7 @@
 	}}
 >
 	<Layout params={{}} data={{}}>
-		<IndexPage data={{ groups: [ACTIVE_GROUP, TANGLED_GROUP, ARCHIVED_GROUP] }} params={{}} form={undefined} />
+		<IndexPage data={{ groups: [ACTIVE_GROUP, TANGLED_GROUP, ARCHIVED_GROUP], prefetchStats: false }} params={{}} form={undefined} />
 	</Layout>
 </Story>
 
@@ -38,7 +38,7 @@
 		await expect(within(canvasElement).queryByRole('heading', { level: 2, name: /tangled/ })).toBeNull();
 	}}
 >
-	<IndexPage data={{ groups: [ACTIVE_GROUP] }} params={{}} form={undefined} />
+	<IndexPage data={{ groups: [ACTIVE_GROUP], prefetchStats: false }} params={{}} form={undefined} />
 </Story>
 
 <Story
@@ -48,7 +48,7 @@
 		await expect(within(canvasElement).getByText(/no projects yet/)).toBeVisible();
 	}}
 >
-	<IndexPage data={{ groups: [] }} params={{}} form={undefined} />
+	<IndexPage data={{ groups: [], prefetchStats: false }} params={{}} form={undefined} />
 </Story>
 
 <Story

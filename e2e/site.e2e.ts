@@ -102,6 +102,28 @@ test('pages carry canonical and OpenGraph tags for cutenode.io', async ({ page }
 	);
 });
 
+test('the CSP lets the browser read the stats API and nothing else', async ({ page }) => {
+	await page.goto('/');
+
+	// build:offline points the stats API at a closed port, so that's the origin the CSP names.
+	await expect(page.locator('meta[http-equiv="content-security-policy"]')).toHaveAttribute(
+		'content',
+		/connect-src 'self' http:\/\/127\.0\.0\.1:9;/
+	);
+});
+
+test('the index reads no stats ahead when the build found no stats API', async ({ page }) => {
+	const asked: string[] = [];
+
+	page.on('request', (request) => {
+		if (request.url().startsWith('http://127.0.0.1:9')) asked.push(request.url());
+	});
+	await page.goto('/');
+	await page.getByRole('link', { name: 'docov', exact: true }).hover();
+	await page.waitForLoadState('networkidle');
+	expect(asked).toEqual([]);
+});
+
 for (const path of ['/', '/docov/', '/nodevu/']) {
 	test(`${path} breaks none of its own CSP`, async ({ page }) => {
 		// A violation can be caught by the page and never reach the console, so listen for the event itself.
