@@ -41,11 +41,24 @@ describe('freshest', () => {
 
 	it.each([
 		['fails', {}],
-		['answers an error', { [HREF]: failed('releases') }],
+		['answers an error', { [HREF]: { ...failed('releases'), fetched_at: NEWER.fetched_at } }],
+		[
+			'answers an error with no message',
+			{ [HREF]: { ...failed('releases'), fetched_at: NEWER.fetched_at, error: null } }
+		],
 		['answers a shape it does not know', { [HREF]: { schema: 'other' } }],
-		['is older', { [HREF]: { ...NEWER, fetched_at: '2026-12-14T00:00:00.000Z' } }]
+		['is older', { [HREF]: { ...NEWER, fetched_at: '2026-12-14T00:00:00.000Z' } }],
+		['has no fetch time', { [HREF]: { ...NEWER, fetched_at: null } }]
 	])("keeps the build's envelope when the read %s", async (_, routes) => {
 		expect(await live.freshest(HREF, BUILT, { fetcher: statsApi(routes).fetcher, now: AFTER })).toBe(BUILT);
+	});
+
+	it('takes any read over an envelope with no fetch time', async () => {
+		const undated = { ...BUILT, fetched_at: null };
+
+		expect(await live.freshest(HREF, undated, { fetcher: statsApi({ [HREF]: NEWER }).fetcher, now: AFTER })).toEqual(
+			NEWER
+		);
 	});
 
 	it('never reads again for a metric the forge has no way to answer', async () => {

@@ -107,6 +107,15 @@ describe('statsApiAnswers', () => {
 		expect(await statsApiAnswers({ api: API, ...statsApi({ '/v1/projects': [] }) })).toBe(true);
 		expect(await statsApiAnswers({ api: API, ...statsApi({}) })).toBe(false);
 	});
+
+	it('asks the API the site was built for when given none', async () => {
+		const { asked, fetcher } = statsApi({});
+
+		await statsApiAnswers({ fetcher });
+		await loadProjectStats('nodevu', { fetcher });
+		// Tests run with .env.test, which points VITE_STATS_API at a closed port.
+		expect(asked).toEqual(['http://127.0.0.1:9/v1/projects', 'http://127.0.0.1:9/v1/projects/nodevu']);
+	});
 });
 
 describe('readEnvelope', () => {

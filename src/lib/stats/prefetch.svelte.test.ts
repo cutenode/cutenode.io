@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page, userEvent } from 'vitest/browser';
 import ProjectRow from '#lib/components/ProjectRow.svelte';
-import { ACTIVE, LONG_NAME, NO_STARS, TANGLED } from '#lib/fixtures.ts';
+import { ACTIVE, ARCHIVED, LONG_NAME, NO_STARS, TANGLED } from '#lib/fixtures.ts';
 import { PROJECT_STATS, statsApi } from './fixtures.ts';
 
 const metrics = PROJECT_STATS.status === 'ok' ? PROJECT_STATS.metrics : [];
@@ -46,6 +46,29 @@ describe("an index row's stats", () => {
 
 		await userEvent.hover(page.getByRole('link', { name: ACTIVE.name }));
 		await expect.poll(() => asked).toHaveLength(1 + metrics.length);
+	});
+
+	it('wait until the row is in view', async () => {
+		const asked = stubApi(ARCHIVED.slug);
+		// The browser decides when a row is in view, so this test says when instead.
+		let report: (isIntersecting: boolean) => void = () => {};
+
+		vi.stubGlobal(
+			'IntersectionObserver',
+			class {
+				constructor(callback: (entries: Pick<IntersectionObserverEntry, 'isIntersecting'>[]) => void) {
+					report = (isIntersecting) => callback([{ isIntersecting }]);
+				}
+				observe() {}
+				disconnect() {}
+			}
+		);
+		await render(ProjectRow, { project: ARCHIVED, prefetchStats: true });
+
+		report(false);
+		expect(asked).toEqual([]);
+		report(true);
+		expect(asked).toEqual([`http://127.0.0.1:9/v1/projects/${ARCHIVED.slug}`]);
 	});
 
 	it('are read in full when the row takes focus', async () => {
