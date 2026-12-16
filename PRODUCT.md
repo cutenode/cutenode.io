@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Delegated by the brief: SvelteKit with adapter-static, prerendered at build, no runtime fetches. Hosted on Railway, where Caddy serves the static build.
+Delegated by the brief: SvelteKit with adapter-static, prerendered at build. The browser reads only the stats API, to keep stats panels fresh. Hosted on Railway, where Caddy serves the static build.
 
 ## Users
 
@@ -26,7 +26,7 @@ A small org with a long tail: tools on npm and crates.io, Actions on the Marketp
 
 - One content file per project (`src/content/projects/<slug>.md`). Adding a project adds a file.
 - Projects live on GitHub or on tangled. Star counts and last-push dates come from GitHub at build time; tangled projects show what `tg` reports.
-- Static output only. No cron, no runtime API calls, no client-side data fetching.
+- Static output only, and no cron. The one runtime read is the stats API (stats.cutenode.io): a panel re-reads its metric once the API says it's stale, and the index reads a project's stats ahead of a visit. The CSP allows that origin and no other.
 - Canonical URL: https://cutenode.io
 
 ## Brand Commitments
@@ -50,7 +50,7 @@ There is no motion. Pages are documents: nothing moves, nothing shifts as it loa
 
 1. Active work leads. What's being built now comes first, and old popular projects aren't listed.
 2. Every claim on the page traces back to a repo, a registry or the GitHub API.
-3. Small and fast. No web fonts, no client data, and a visitor gets the whole picture in one scroll and one click.
+3. Small and fast. No web fonts, no client data beyond the stats panels, and a visitor gets the whole picture in one scroll and one click.
 4. Adding a project is adding one file.
 
 ## Accessibility & Inclusion

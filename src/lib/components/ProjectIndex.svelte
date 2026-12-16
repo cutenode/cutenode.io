@@ -3,7 +3,7 @@
 	import ProjectRow from './ProjectRow.svelte';
 	import SectionHeading from './SectionHeading.svelte';
 
-	let { group }: { group: ProjectGroup } = $props();
+	let { group, prefetchStats = false }: { group: ProjectGroup; prefetchStats?: boolean } = $props();
 </script>
 
 <section id={group.section} aria-labelledby="{group.section}-heading">
@@ -11,7 +11,7 @@
 
 	<ul class="rows">
 		{#each group.projects as project (project.slug)}
-			<ProjectRow {project} />
+			<ProjectRow {project} {prefetchStats} />
 		{/each}
 	</ul>
 </section>

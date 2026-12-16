@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/sveltekit';
-	import { expect, within } from 'storybook/test';
+	import { expect, waitFor, within } from 'storybook/test';
 	import type { MetricState, ProjectStats as Stats } from './client.ts';
 	import {
 		envelope,
@@ -9,6 +9,7 @@
 		LOADING,
 		PROJECT_STATS,
 		RELEASE_LINES,
+		RELEASES,
 		stale,
 		summary,
 		UNAVAILABLE,
@@ -23,6 +24,33 @@
 	const only = (state: MetricState): Stats => ({ status: 'ok', metrics: [{ summary: summary('health', 'stat'), state }] });
 
 	const heading = (canvas: HTMLElement) => within(canvas).queryByRole('heading', { level: 2, name: 'stats' });
+
+	// A project whose releases were prerendered a while ago, so the page reads them again. Its own href, since what's read
+	// is kept for the visit and other stories share it.
+	const HREF = '/v1/projects/refreshed/releases';
+	const AGED: Stats = { status: 'ok', metrics: [{ summary: summary('releases', 'list', { href: HREF }), state: envelope('releases', RELEASES) }] };
+	const FAILING: Stats = {
+		status: 'ok',
+		metrics: [{ summary: summary('releases', 'list', { href: `${HREF}-failing` }), state: envelope('releases', RELEASES) }]
+	};
+	const NEWER = envelope('releases', { items: [{ ...RELEASES.items[0], version: 'v2.1.0' }] }, { fetched_at: '2026-12-16T09:00:00.000Z' });
+
+	/** The browser's fetch for one story, answering every request with `answer`; it counts what it was asked. */
+	const asked: string[] = [];
+	const serve = (answer: () => Response) => () => {
+		const original = window.fetch;
+
+		asked.length = 0;
+		window.fetch = async (input) => {
+			asked.push(String(input));
+
+			return answer();
+		};
+
+		return () => {
+			window.fetch = original;
+		};
+	};
 </script>
 
 <Story
@@ -152,5 +180,31 @@
 	args={{ stats: only(UNAVAILABLE) }}
 	play={async ({ canvasElement }) => {
 		await expect(heading(canvasElement)).toBeNull();
+	}}
+/>
+
+<Story
+	name="Refreshed in the browser"
+	args={{ stats: AGED }}
+	beforeEach={serve(() => Response.json(NEWER))}
+	play={async ({ canvasElement }) => {
+		const view = within(canvasElement);
+
+		// The prerendered release shows first, then the one read past its fresh_until takes its place.
+		await expect(await view.findByRole('link', { name: 'v2.1.0' })).toBeVisible();
+		await expect(view.queryByRole('link', { name: 'v2.0.0-rc.1' })).toBeNull();
+	}}
+/>
+
+<Story
+	name="Refresh fails, keeps the build's"
+	args={{ stats: FAILING }}
+	beforeEach={serve(() => new Response('bad gateway', { status: 502 }))}
+	play={async ({ canvasElement }) => {
+		const view = within(canvasElement);
+
+		await waitFor(() => expect(asked).toHaveLength(1));
+		await expect(view.getByRole('link', { name: 'v2.0.0' })).toBeVisible();
+		await expect(view.queryByText("couldn't load this right now.")).toBeNull();
 	}}
 />

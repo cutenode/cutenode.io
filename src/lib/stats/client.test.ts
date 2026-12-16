@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loadProjectStats } from './client.ts';
-import { envelope, HEALTH, RELEASES } from './fixtures.ts';
+import { loadProjectStats, readEnvelope, statsApiAnswers } from './client.ts';
+import { envelope, HEALTH, RELEASES, statsApi } from './fixtures.ts';
 
 const API = 'http://localhost:8787';
 
@@ -30,25 +30,11 @@ const PROJECT = {
 	]
 };
 
-/** A stats API that serves `routes` and 404s everything else, recording what it was asked for. */
-const api = (routes: Record<string, unknown>) => {
-	const asked: string[] = [];
-	const fetcher: typeof fetch = async (input) => {
-		const url = new URL(input instanceof Request ? input.url : input);
-
-		asked.push(url.href);
-
-		return url.pathname in routes ? Response.json(routes[url.pathname]) : new Response('not found', { status: 404 });
-	};
-
-	return { asked, fetcher };
-};
-
 describe('loadProjectStats', () => {
 	it("reads a project's metrics and each one's envelope from the API it's given", async () => {
 		const health = envelope('health', HEALTH, { project: 'atmo.sh' });
 		const releases = envelope('releases', RELEASES, { project: 'atmo.sh', status: 'stale' });
-		const { asked, fetcher } = api({
+		const { asked, fetcher } = statsApi({
 			'/v1/projects/atmo.sh': PROJECT,
 			'/v1/projects/atmo.sh/health': health,
 			'/v1/projects/atmo.sh/releases': releases
@@ -73,9 +59,9 @@ describe('loadProjectStats', () => {
 	});
 
 	it('is unavailable when the API answers with an error or a shape it does not know', async () => {
-		expect(await loadProjectStats('nodevu', { api: API, ...api({}) })).toEqual({ status: 'unavailable' });
+		expect(await loadProjectStats('nodevu', { api: API, ...statsApi({}) })).toEqual({ status: 'unavailable' });
 		expect(
-			await loadProjectStats('nodevu', { api: API, ...api({ '/v1/projects/nodevu': { schema: 'other' } }) })
+			await loadProjectStats('nodevu', { api: API, ...statsApi({ '/v1/projects/nodevu': { schema: 'other' } }) })
 		).toEqual({ status: 'unavailable' });
 	});
 
@@ -88,7 +74,7 @@ describe('loadProjectStats', () => {
 
 	it('marks only the metric it could not read as unavailable', async () => {
 		const health = envelope('health', HEALTH, { project: 'atmo.sh' });
-		const { fetcher } = api({ '/v1/projects/atmo.sh': PROJECT, '/v1/projects/atmo.sh/health': health });
+		const { fetcher } = statsApi({ '/v1/projects/atmo.sh': PROJECT, '/v1/projects/atmo.sh/health': health });
 
 		const stats = await loadProjectStats('atmo.sh', { api: API, fetcher });
 
@@ -100,7 +86,7 @@ describe('loadProjectStats', () => {
 			project: 'atmo.sh',
 			sources: [{ label: 'GitHub', url: 'javascript:alert(document.domain)' }]
 		});
-		const { fetcher } = api({ '/v1/projects/atmo.sh': PROJECT, '/v1/projects/atmo.sh/health': health });
+		const { fetcher } = statsApi({ '/v1/projects/atmo.sh': PROJECT, '/v1/projects/atmo.sh/health': health });
 
 		const stats = await loadProjectStats('atmo.sh', { api: API, fetcher });
 
@@ -108,10 +94,30 @@ describe('loadProjectStats', () => {
 	});
 
 	it('escapes the slug in the path', async () => {
-		const { asked, fetcher } = api({});
+		const { asked, fetcher } = statsApi({});
 
 		await loadProjectStats('a/b', { api: API, fetcher });
 
 		expect(asked).toEqual(['http://localhost:8787/v1/projects/a%2Fb']);
+	});
+});
+
+describe('statsApiAnswers', () => {
+	it('is true when the API lists its projects, and false, without throwing, when it cannot', async () => {
+		expect(await statsApiAnswers({ api: API, ...statsApi({ '/v1/projects': [] }) })).toBe(true);
+		expect(await statsApiAnswers({ api: API, ...statsApi({}) })).toBe(false);
+	});
+});
+
+describe('readEnvelope', () => {
+	it("checks an envelope against the same schema the build uses, and throws when it doesn't match", async () => {
+		const health = envelope('health', HEALTH);
+		const { fetcher } = statsApi({
+			'/v1/projects/nodevu/health': health,
+			'/v1/projects/nodevu/other': { ...health, status: 'fine' }
+		});
+
+		expect(await readEnvelope('/v1/projects/nodevu/health', { api: API, fetcher })).toEqual(health);
+		await expect(readEnvelope('/v1/projects/nodevu/other', { api: API, fetcher })).rejects.toThrow(/status/);
 	});
 });

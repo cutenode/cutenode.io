@@ -19,6 +19,7 @@ vi.mock('#lib/stats/client.ts', async () => {
 	const metrics = PROJECT_STATS.status === 'ok' ? PROJECT_STATS.metrics : [];
 
 	return {
+		statsApiAnswers: async () => true,
 		loadProjectStats: async () => ({
 			status: 'ok',
 			metrics: [
@@ -42,12 +43,14 @@ const event = <T extends (...args: never[]) => unknown>(fields: object) =>
 const ogPages = await ogEntries();
 
 describe('routes', () => {
-	it('groups the index with active work first and every project once', async () => {
-		const { groups } = await loadIndex();
+	it('groups the index with active work first and every project once, reading stats ahead', async () => {
+		const { groups, prefetchStats } = await loadIndex();
 		const slugs = groups.flatMap((group) => group.projects.map(({ slug }) => slug));
 
 		expect(groups.map(({ section }) => section)).toEqual(['active', 'tangled']);
 		expect(new Set(slugs).size).toBe((await entries()).length);
+		// The stats API answered at build (as the mock says), so the rows read ahead.
+		expect(prefetchStats).toBe(true);
 	});
 
 	it('prerenders a page per content file', async () => {

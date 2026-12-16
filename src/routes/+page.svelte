@@ -19,7 +19,7 @@
 <Intro {total} />
 
 {#each data.groups as group (group.section)}
-	<ProjectIndex {group} />
+	<ProjectIndex {group} prefetchStats={data.prefetchStats} />
 {:else}
 	<p class="muted">no projects yet. add a file to <code>src/content/projects/</code>.</p>
 {/each}

@@ -1,6 +1,6 @@
 # cutenode.io
 
-the website for [cutenode](https://github.com/cutenode): cute lil' node projects. the index lists them all (active work first, then tangled), and every project has its own landing page. it's a static SvelteKit site, prerendered at build, with no runtime fetches.
+the website for [cutenode](https://github.com/cutenode): cute lil' node projects. the index lists them all (active work first, then tangled), and every project has its own landing page. it's a static SvelteKit site, prerendered at build. the only thing it reads in the browser is the stats API, to keep stats panels fresh.
 
 ## adding a project
 
@@ -61,6 +61,8 @@ nodevu's release lines come from `data/support.json` in the installed `@nodevu/s
 each metric names a view (stat, timeseries, table or list), and `StatView`, `TimeseriesView`, `TableView` and `ListView` draw any metric whose data has that view's shape, with loading, empty, unsupported, stale and error states.
 
 each project page has a stats section, a panel per metric, read at build. a metric that wants more than the generic view gets its own panel, `src/lib/stats/metrics/<id>.svelte`, which exports the `version` of the data it draws and reads that data against its schema in `schemas.json`. adding one adds a file. when the API moves a metric to a version its panel doesn't know, the page draws it with the generic view until the panel catches up. backlog, activity and downloads draw a bar a day (`src/lib/chart/DailyBars.svelte`), and waiting pull requests and releases are rows like the rest of the site. a metric the build couldn't read is left out, and with none left the section is too.
+
+in the browser, a panel reads its metric again once the envelope's `fresh_until` has passed, checks it against the same schema as the build, and keeps the prerendered data if the read fails (`src/lib/stats/live.ts`). on the index, a project's row asks for its metric list when it scrolls into view and reads every metric on hover or focus, so its page opens with fresh numbers. rows only do this when the stats API answered at build. the CSP's `connect-src` allows the stats API's origin, read from `VITE_STATS_API` at build. tests and stories never reach the live API: `.env.test` points them at a closed port, and they use fixtures.
 
 the types for each metric's data are generated from the API's JSON Schemas: `schemas.json` is a snapshot of `/v1/schemas`, and `pnpm stats:types` writes `types.gen.ts` from it. `STATS_API=http://localhost:8787 pnpm stats:types` refreshes the snapshot from that API first.
 
