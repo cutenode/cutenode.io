@@ -1,5 +1,5 @@
 import { log } from 'evlog';
-import { z } from 'zod';
+import { z } from './zod.ts';
 import { isHttpUrl } from './shape.ts';
 
 /** The stats API. `VITE_STATS_API` points a build or dev server elsewhere, like a local `wrangler dev`. */
