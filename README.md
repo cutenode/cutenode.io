@@ -48,7 +48,7 @@ GITHUB_TOKEN=$(gh auth token) pnpm build
 
 ## charts
 
-a project's chart is a folder, `src/lib/charts/<slug>/`. its `data.server.ts` exports a `load()` that reads the chart's data at build time, and its `Chart.svelte` draws that data. the project page picks both up by slug, so adding a chart adds a folder and touches nothing else.
+a project's chart is a folder, `src/lib/charts/<slug>/`. its `data.server.ts` exports a `load()` that reads the chart's data at build time, and its `Chart.svelte` draws that data. when the chart draws one of the stats API's metrics, `data.server.ts` also exports `metric`, its id, and the page leaves that metric's panel out (nodevu's chart stands in for `release-lines`). the project page picks both up by slug, so adding a chart adds a folder and touches nothing else.
 
 the shared pieces live in `src/lib/chart/`: a UTC time scale that places marks in percentages (so a prerendered chart fits any width without script), the year axis, the timeline, a detail panel whose items open from `#id` links even with JavaScript off, and a frame with the one-sentence summary and every value as a table. charts are ink only, and nothing moves on its own.
 
@@ -60,6 +60,8 @@ nodevu's release lines come from `data/support.json` in the installed `@nodevu/s
 
 each metric names a view (stat, timeseries, table or list), and `StatView`, `TimeseriesView`, `TableView` and `ListView` draw any metric whose data has that view's shape, with loading, empty, unsupported, stale and error states.
 
+each project page has a stats section, a panel per metric, read at build. a metric that wants more than the generic view gets its own panel, `src/lib/stats/metrics/<id>.svelte`, which exports the `version` of the data it draws and reads that data against its schema in `schemas.json`. adding one adds a file. when the API moves a metric to a version its panel doesn't know, the page draws it with the generic view until the panel catches up. backlog, activity and downloads draw a bar a day (`src/lib/chart/DailyBars.svelte`), and waiting pull requests and releases are rows like the rest of the site. a metric the build couldn't read is left out, and with none left the section is too.
+
 the types for each metric's data are generated from the API's JSON Schemas: `schemas.json` is a snapshot of `/v1/schemas`, and `pnpm stats:types` writes `types.gen.ts` from it. `STATS_API=http://localhost:8787 pnpm stats:types` refreshes the snapshot from that API first.
 
 ## scripts
@@ -70,6 +72,7 @@ the types for each metric's data are generated from the API's JSON Schemas: `sch
 | `pnpm check`                  | everything CI should run: format, lint, types, coverage, e2e, Lighthouse       |
 | `pnpm run deploy`             | deploys this checkout to Railway (`pnpm deploy` is pnpm's own command)         |
 | `pnpm build`                  | the static site in `build/`                                                    |
+| `pnpm build:offline`          | the same, with no stats API, as e2e and Lighthouse build it                    |
 | `pnpm serve`                  | `build/` at http://localhost:4180, through the Caddyfile, as Railway serves it |
 | `pnpm stats:types`            | the stats API's data types from `src/lib/stats/schemas.json` (see stats)       |
 | `pnpm storybook`              | components and pages in every state, light and dark                            |

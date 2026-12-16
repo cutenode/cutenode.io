@@ -1,4 +1,4 @@
-import type { MetricEnvelope, MetricState } from './client.ts';
+import type { MetricEnvelope, MetricState, MetricSummary, ProjectStats } from './client.ts';
 import type { MetricData } from './types.gen.ts';
 
 /**
@@ -71,6 +71,22 @@ export const BACKLOG: MetricData['backlog'] = {
 	}))
 };
 
+// A month of issues and pull requests coming and going, a few a day at most.
+export const ACTIVITY: MetricData['activity'] = {
+	timezone: 'America/New_York',
+	method: 'rebuilt',
+	daily: days(30).map((day, index) => ({
+		day,
+		issues_opened: index % 4 === 0 ? 2 : index % 3 === 0 ? 1 : 0,
+		prs_opened: (index * 7) % 5 === 0 ? 3 : index % 2,
+		completed: index % 5 === 0 ? 1 : 0,
+		not_planned: index % 11 === 0 ? 1 : 0,
+		other_closed: 0,
+		merged: index % 3 === 1 ? 2 : 0,
+		closed_unmerged: index % 13 === 0 ? 1 : 0
+	}))
+};
+
 export const RELEASE_LINES: MetricData['release-lines'] = {
 	columns: ['Line', 'Status', 'Codename', 'Newest', 'Released', 'End of life'],
 	rows: [
@@ -139,3 +155,33 @@ export const unsupported = (metric: keyof MetricData, capability: string, level:
 		stale_until: null,
 		unsupported: { capability, level }
 	});
+
+/** A metric as `/v1/projects/nodevu` lists it. */
+export const summary = (
+	id: keyof MetricData,
+	view: MetricSummary['view'],
+	fields: Partial<MetricSummary> = {}
+): MetricSummary => ({
+	id,
+	layer: 'generic',
+	version: 1,
+	view,
+	title: id.replace('-', ' '),
+	href: `/v1/projects/nodevu/${id}`,
+	schema: `/v1/schemas/${id}@1.json`,
+	...fields
+});
+
+/** nodevu's stats as a build reads them, with data for every metric. */
+export const PROJECT_STATS: ProjectStats = {
+	status: 'ok',
+	metrics: [
+		{ summary: summary('health', 'stat'), state: envelope('health', HEALTH) },
+		{ summary: summary('backlog', 'timeseries'), state: envelope('backlog', BACKLOG) },
+		{ summary: summary('activity', 'timeseries'), state: envelope('activity', ACTIVITY) },
+		{ summary: summary('waiting', 'list', { title: 'waiting on a review' }), state: envelope('waiting', WAITING) },
+		{ summary: summary('releases', 'list'), state: envelope('releases', RELEASES) },
+		{ summary: summary('downloads', 'timeseries'), state: envelope('downloads', DOWNLOADS) },
+		{ summary: summary('docs-coverage', 'stat'), state: envelope('docs-coverage', DOCS_COVERAGE) }
+	]
+};

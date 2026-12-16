@@ -49,8 +49,9 @@
 </figure>
 
 <style>
+	/* Like every block, a chart carries its space below. */
 	figure {
-		margin: 0;
+		margin: 0 0 var(--gap-block);
 	}
 
 	figcaption {

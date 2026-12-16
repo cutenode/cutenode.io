@@ -9,7 +9,7 @@
 <!-- Items people scan, like releases or waiting pull requests: the site's rows, each leading with its name. -->
 <MetricFrame {title} {state} model={listModel} isEmpty={(items) => items.length === 0}>
 	{#snippet children(items)}
-		<ul class="rows">
+		<ul class="rows items">
 			{#each items as item, index (index)}
 				<li>
 					<span class="line">{#if item.href}<a href={item.href}>{item.text}</a>{:else}<span>{item.text}</span>{/if}</span>
@@ -23,20 +23,3 @@
 		</ul>
 	{/snippet}
 </MetricFrame>
-
-<style>
-	/* Rows here are a metric's items, not the page's links, so they sit closer than the index's 3rem. */
-	.rows > li {
-		padding-block: var(--space-3);
-	}
-
-	.rows {
-		margin-bottom: var(--gap-block);
-	}
-
-	/* Details that wrap keep the item gap between their lines, since their text is trimmed to cap height. */
-	.details {
-		row-gap: var(--gap-item);
-		margin: var(--gap-item) 0 0;
-	}
-</style>

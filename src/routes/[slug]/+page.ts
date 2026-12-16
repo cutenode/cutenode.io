@@ -8,8 +8,8 @@ const charts = new Map(
 	)
 );
 
-export const load = (async ({ data: { project, chartData } }) => {
+export const load = (async ({ data: { project, chartData, stats } }) => {
 	const loadChart = charts.get(`/src/lib/charts/${project.slug}/Chart.svelte`);
 
-	return { project, chart: loadChart && { Component: await loadChart(), data: chartData } };
+	return { project, stats, chart: loadChart && { Component: await loadChart(), data: chartData } };
 }) satisfies PageLoad;

@@ -27,7 +27,6 @@
 <!-- Numbers by day, one small line per series, with every value as a table for anyone who'd rather read. -->
 <MetricFrame {title} {state} model={timeseriesModel} isEmpty={(series) => series.days.length === 0}>
 	{#snippet children({ days, series })}
-		<div class="chart">
 		<ChartFrame
 			caption="{days.length} {days.length === 1 ? 'day' : 'days'}, {day(days[0])} to {day(days[days.length - 1])}."
 			table={{
@@ -53,15 +52,10 @@
 				{/each}
 			</ul>
 		</ChartFrame>
-		</div>
 	{/snippet}
 </MetricFrame>
 
 <style>
-	.chart {
-		margin-bottom: var(--gap-block);
-	}
-
 	ul {
 		padding: 0;
 		list-style: none;

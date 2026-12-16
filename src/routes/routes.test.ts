@@ -12,6 +12,23 @@ vi.mock('#lib/server/og.ts', () => ({
 	renderOg: async (card: OgCard) => new TextEncoder().encode(JSON.stringify(card))
 }));
 
+// Every project reads the same stats as the build would, from fixtures, never the live API. nodevu's list includes the
+// release lines its own chart draws.
+vi.mock('#lib/stats/client.ts', async () => {
+	const { envelope, PROJECT_STATS, RELEASE_LINES, summary } = await import('#lib/stats/fixtures.ts');
+	const metrics = PROJECT_STATS.status === 'ok' ? PROJECT_STATS.metrics : [];
+
+	return {
+		loadProjectStats: async () => ({
+			status: 'ok',
+			metrics: [
+				...metrics,
+				{ summary: summary('release-lines', 'table'), state: envelope('release-lines', RELEASE_LINES) }
+			]
+		})
+	};
+});
+
 const drawn = async (response: Response): Promise<OgCard> => JSON.parse(await response.text());
 
 // Run against the real content files with no GitHub token (see vite.config.ts), as an offline build would.
@@ -55,6 +72,18 @@ describe('routes', () => {
 
 		expect(nodevu.chartData).toMatchObject({ lines: expect.arrayContaining([expect.objectContaining({ id: 'v22' })]) });
 		expect(docov.chartData).toBeUndefined();
+	});
+
+	it("reads each project's stats at build, leaving out the one nodevu's chart already draws", async () => {
+		const ids = async (slug: string) => {
+			const { stats } = await loadProject(event<typeof loadProject>({ params: { slug } }));
+
+			return stats.status === 'ok' ? stats.metrics.map(({ summary }) => summary.id) : [];
+		};
+
+		expect(await ids('docov')).toContain('release-lines');
+		expect(await ids('nodevu')).not.toContain('release-lines');
+		expect(await ids('nodevu')).toContain('backlog');
 	});
 
 	it('draws a preview image for the index', async () => {
