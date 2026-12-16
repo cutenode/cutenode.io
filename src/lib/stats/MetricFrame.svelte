@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import { day } from '#lib/format.ts';
 	import type { MetricEnvelope, MetricState } from './client.ts';
+	import { isHttpUrl } from './shape.ts';
 
 	let {
 		title,
@@ -68,9 +69,9 @@
 
 	{#if envelope && envelope.sources.length > 0}
 		<p class="muted">
-			from {#each envelope.sources as source, index (source.url)}{index > 0 ? ', ' : ''}<a href={source.url}
-					>{source.label}</a
-				>{/each}
+			from {#each envelope.sources as source, index (source.url)}{index > 0 ? ', ' : ''}{#if isHttpUrl(source.url)}<a
+						href={source.url}>{source.label}</a
+					>{:else}{source.label}{/if}{/each}
 		</p>
 	{/if}
 </section>

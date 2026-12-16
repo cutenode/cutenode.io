@@ -124,6 +124,10 @@ describe('listModel', () => {
 		});
 	});
 
+	it('links web urls in any case', () => {
+		expect(listModel({ items: [{ title: 'a', url: 'HTTPS://example.com' }] })?.[0].href).toBe('HTTPS://example.com');
+	});
+
 	it('links only web urls, and joins the values of an item with nothing to lead with', () => {
 		expect(listModel({ items: [{ url: 'javascript:alert(1)', count: 2, kind: 'x' }] })).toEqual([
 			{ text: 'count 2, kind x', href: undefined, details: [] }

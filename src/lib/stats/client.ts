@@ -1,5 +1,6 @@
 import { log } from 'evlog';
 import { z } from 'zod';
+import { isHttpUrl } from './shape.ts';
 
 /** The stats API. `VITE_STATS_API` points a build or dev server elsewhere, like a local `wrangler dev`. */
 export const STATS_API: string = import.meta.env.VITE_STATS_API || 'https://stats.cutenode.io';
@@ -26,7 +27,8 @@ const envelopeSchema = z.object({
 	fetched_at: z.string().nullable(),
 	fresh_until: z.string().nullable(),
 	stale_until: z.string().nullable(),
-	sources: z.array(z.object({ label: z.string(), url: z.string() })),
+	// Sources become links, so anything but a web link is refused here, where the data comes in.
+	sources: z.array(z.object({ label: z.string(), url: z.string().refine(isHttpUrl) })),
 	notes: z.array(z.string()),
 	unsupported: z.object({ capability: z.string(), level: z.literal([false, 'not_applicable']) }).nullable(),
 	error: z.object({ message: z.string() }).nullable(),

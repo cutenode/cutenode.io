@@ -15,6 +15,14 @@
 			{ label: 'npm', url: 'https://www.npmjs.com/package/@nodevu/core' }
 		]
 	});
+
+	// The client refuses this, so it only reaches a view that's handed an envelope from somewhere else.
+	const SCRIPT_SOURCE = envelope('health', HEALTH, {
+		sources: [
+			{ label: 'GitHub', url: 'javascript:alert(document.domain)' },
+			{ label: 'npm', url: 'https://www.npmjs.com/package/@nodevu/core' }
+		]
+	});
 </script>
 
 <Story
@@ -29,6 +37,22 @@
 	}}
 >
 	<MetricFrame title="health" state={NOTED} model={(data) => data} isEmpty={() => false}>
+		{#snippet children()}<p>the data</p>{/snippet}
+	</MetricFrame>
+</Story>
+
+<Story
+	name="A source that isn't a web link"
+	asChild
+	play={async ({ canvasElement }) => {
+		const frame = within(canvasElement);
+
+		await expect(frame.getByText(/^from/)).toHaveTextContent('from GitHub, npm');
+		await expect(frame.getByRole('link', { name: 'npm' })).toBeVisible();
+		await expect(frame.queryByRole('link', { name: 'GitHub' })).toBeNull();
+	}}
+>
+	<MetricFrame title="health" state={SCRIPT_SOURCE} model={(data) => data} isEmpty={() => false}>
 		{#snippet children()}<p>the data</p>{/snippet}
 	</MetricFrame>
 </Story>

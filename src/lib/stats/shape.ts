@@ -7,6 +7,9 @@ import { day } from '#lib/format.ts';
 
 type Scalar = string | number | boolean | null;
 
+/** A web link, so data from the API can't make a `javascript:` or `data:` link. */
+export const isHttpUrl = (value: unknown): value is string => typeof value === 'string' && /^https?:\/\//i.test(value);
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
 	typeof value === 'object' && value !== null && !Array.isArray(value);
 
@@ -109,7 +112,7 @@ export const listModel = (data: unknown): ListItem[] | null => {
 
 	return data.items.map((item: Record<string, unknown>) => {
 		const lead = leads.find((key) => typeof item[key] === 'string') ?? '';
-		const href = typeof item.url === 'string' && /^https?:/.test(item.url) ? item.url : undefined;
+		const href = isHttpUrl(item.url) ? item.url : undefined;
 		const details = Object.entries(item).flatMap(([key, value]) => {
 			if (key === lead || key === 'url' || !isScalar(value) || value === null || value === false) return [];
 

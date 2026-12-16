@@ -95,6 +95,18 @@ describe('loadProjectStats', () => {
 		expect(stats.status === 'ok' && stats.metrics.map(({ state }) => state.status)).toEqual(['ok', 'unavailable']);
 	});
 
+	it('refuses an envelope whose source is not a web link', async () => {
+		const health = envelope('health', HEALTH, {
+			project: 'atmo.sh',
+			sources: [{ label: 'GitHub', url: 'javascript:alert(document.domain)' }]
+		});
+		const { fetcher } = api({ '/v1/projects/atmo.sh': PROJECT, '/v1/projects/atmo.sh/health': health });
+
+		const stats = await loadProjectStats('atmo.sh', { api: API, fetcher });
+
+		expect(stats.status === 'ok' && stats.metrics[0].state).toEqual({ status: 'unavailable' });
+	});
+
 	it('escapes the slug in the path', async () => {
 		const { asked, fetcher } = api({});
 
