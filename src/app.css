@@ -236,6 +236,31 @@ pre {
 	margin-right: var(--space-2);
 }
 
+/* A table of values: a chart's every value, a metric's rows. Rows are set apart by space alone, like every list on the
+   site, and a wide table scrolls sideways in its own frame (which takes focus, for keyboard users). */
+.table-scroll {
+	overflow-x: auto;
+	scrollbar-color: var(--ink-soft) transparent;
+}
+
+table {
+	border-collapse: collapse;
+	font-size: var(--text-small);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+th,
+td {
+	padding: var(--space-1) var(--space-5) var(--space-1) 0;
+	text-align: left;
+	vertical-align: baseline;
+}
+
+thead th {
+	color: var(--ink-soft);
+}
+
 /* Secondary text: smaller and softer, in the same face. */
 .muted {
 	color: var(--ink-soft);
