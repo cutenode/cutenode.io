@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod.ts';
 import schemas from './schemas.json';
 import type { MetricData } from './types.gen.ts';
 

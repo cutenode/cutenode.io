@@ -123,3 +123,17 @@ test('the index reads no stats ahead when the build found no stats API', async (
 	await page.waitForLoadState('networkidle');
 	expect(asked).toEqual([]);
 });
+
+for (const path of ['/', '/docov/', '/nodevu/']) {
+	test(`${path} breaks none of its own CSP`, async ({ page }) => {
+		// A violation can be caught by the page and never reach the console, so listen for the event itself.
+		await page.addInitScript(() => {
+			document.addEventListener('securitypolicyviolation', (event) => {
+				document.documentElement.dataset.csp = `${document.documentElement.dataset.csp ?? ''} ${event.violatedDirective}`;
+			});
+		});
+		await page.goto(path);
+		await page.waitForLoadState('networkidle');
+		await expect(page.locator('html')).not.toHaveAttribute('data-csp');
+	});
+}
